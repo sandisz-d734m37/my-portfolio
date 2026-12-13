@@ -6,6 +6,7 @@ import scmtLogo from "./assets/SCMT_red.svg";
 
 // Each gallery is its own JS chunk, downloaded only when its section is first opened.
 const ProducedGarments = lazy(() => import("./components/ProducedGarments"));
+const Projects = lazy(() => import("./components/Projects"));
 const GraphicsPage = lazy(() => import("./components/GraphicsPage"));
 const EcomPhotography = lazy(() => import("./components/EcomPhotography"));
 const PhotographyHomePage = lazy(
@@ -17,6 +18,11 @@ const PhotographyHomePage = lazy(
 // Sections with a `Component` are collapsible. Home and Contact are always open.
 const sections = [
   { id: "home", label: "Home" },
+  {
+    id: "projects",
+    label: "Projects",
+    Component: Projects,
+  },
   {
     id: "produced-garments",
     label: "Produced Garments",
@@ -41,7 +47,7 @@ const sections = [
 const collapsibleSections = sections.filter((s) => s.Component);
 
 // The section that's open when the page loads.
-const DEFAULT_SECTION = "produced-garments";
+const DEFAULT_SECTION = "projects";
 
 // Gap (px) left above a section's top edge when we scroll to it. 0 = flush with the top of the screen.
 const SCROLL_OFFSET = 4;
